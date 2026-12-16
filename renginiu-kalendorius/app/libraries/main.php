@@ -6199,6 +6199,9 @@ class MEC_main extends MEC_base
      */
     public function mec_redirect_after_activate()
     {
+        // On the command line the exit below would silently end the running command (e.g. Plugin Check).
+        if (defined('WP_CLI') && WP_CLI) return true;
+
         $do_redirection = apply_filters('mec_do_redirection_after_activation', true);
         if (!$do_redirection) return false;
 
