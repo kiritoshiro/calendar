@@ -192,7 +192,9 @@ def page_text(body):
 
 
 def form_nonce(body):
-    match = re.search(r'name="mec_ix_nonce" value="([0-9a-f]+)"', body)
+    # WordPress 7.2 sorts the attributes in wp-admin, so look them up in any order.
+    field = re.search(r'<input\b[^>]*\bname="mec_ix_nonce"[^>]*>', body)
+    match = re.search(r'\bvalue="([0-9a-f]+)"', field.group(0)) if field else None
     return match.group(1) if match else None
 
 
